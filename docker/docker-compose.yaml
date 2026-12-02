@@ -114,8 +114,47 @@ services:
       - "database-zabbix-64"
       - "zabbix-server-pgsql-64"
 
+  # Zabbix 7.0
+  database-zabbix-70:
+    image: postgres:14
+    networks:
+      - zabbix-70
+    environment:
+      POSTGRES_USER: "zabbix"
+      POSTGRES_PASSWORD: "zabbix_pwd"
+      POSTGRES_DB: "zabbix"
+
+  zabbix-server-pgsql-70:
+    image: zabbix/zabbix-server-pgsql:alpine-7.0-latest
+    networks:
+      - zabbix-70
+    environment:
+      DB_SERVER_HOST: database-zabbix-70
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+    depends_on:
+      - "database-zabbix-70"
+
+  zabbix-web-nginx-pgsql-70:
+    image: zabbix/zabbix-web-nginx-pgsql:alpine-7.0-latest
+    ports:
+      - "8089:8080"
+    networks:
+      - zabbix-70
+    environment:
+      ZBX_SERVER_HOST: zabbix-server-pgsql-70
+      DB_SERVER_HOST: database-zabbix-70
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix_pwd
+    depends_on:
+      - "database-zabbix-70"
+      - "zabbix-server-pgsql-70"
+
 
 networks:
   zabbix-60: {}
   zabbix-62: {}
   zabbix-64: {}
+  zabbix-70: {}

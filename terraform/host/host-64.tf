@@ -1,21 +1,21 @@
 provider "zabbix" {
-  alias      = "zabbix50"
-  server_url = "http://127.0.0.1:8085/api_jsonrpc.php"
+  alias      = "zabbix64"
+  server_url = "http://${var.zabbix_server_host}:8088/api_jsonrpc.php"
   user       = "Admin"
   password   = "zabbix"
 }
 
-resource "zabbix_host_group" "zabbix50" {
-  provider = zabbix.zabbix50
+resource "zabbix_host_group" "zabbix64" {
+  provider = zabbix.zabbix64
   name     = "Test Group"
 }
 
-resource "zabbix_host" "zabbix50" {
-  provider  = zabbix.zabbix50
+resource "zabbix_host" "zabbix64" {
+  provider  = zabbix.zabbix64
   name      = "test-host"
   host      = "test-host"
   monitored = true
-  groups    = [zabbix_host_group.zabbix50.name]
+  groups    = [zabbix_host_group.zabbix64.name]
   macro     = {
     KEY = "value"
   }
@@ -31,6 +31,6 @@ resource "zabbix_host" "zabbix50" {
   }
 }
 
-output "zabbix_host_zabbix50" {
-  value = zabbix_host.zabbix50
+output "zabbix_host_zabbix64" {
+  value = zabbix_host.zabbix64
 }

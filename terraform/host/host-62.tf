@@ -1,6 +1,6 @@
 provider "zabbix" {
   alias      = "zabbix62"
-  server_url = "http://127.0.0.1:8087/api_jsonrpc.php"
+  server_url = "http://${var.zabbix_server_host}:8087/api_jsonrpc.php"
   user       = "Admin"
   password   = "zabbix"
 }
